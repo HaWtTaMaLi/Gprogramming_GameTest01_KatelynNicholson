@@ -8,28 +8,24 @@ namespace Gprogramming_GameTest01_KatelynNicholson
 {
     internal class Program
     {
+        static string charactername = "Meep Moop";
+        static string gametitle = "GameTest01";
+        static float score = 0f;
+        static int health = 100;
+        static int shield = 80;
+        static float lives = 5;
+
         static void Main()
         {
             Console.ForegroundColor = ConsoleColor.White;
             Console.BackgroundColor = ConsoleColor.Green;
-
-            string charactername = "Meep Moop";
-            string gametitle = "GameTest01";
-            float score = 0f;
-            int health = 100;
-            int shield = 80;
-            float lives = 5;
 
             Console.WriteLine($"Welcome to {gametitle}, here are your stats");
             Console.ReadKey();
             Console.Clear();
 
             //The HUD, Copy n' Pasta
-            Console.WriteLine("Name          | Health   | Shield   | Lives   | Score  |");
-            Console.ReadKey();
-            Console.WriteLine("{0,0}{1,10}{2,10}{3,10}{4,10}", charactername, health, shield, lives, score);
-            Console.ReadKey();
-            Console.Clear();
+            DisplayInformation();
 
             Console.WriteLine("Your Score starts at 0. Continue on to gain more points!");
             Console.ReadKey();
@@ -39,8 +35,8 @@ namespace Gprogramming_GameTest01_KatelynNicholson
             Console.WriteLine("You open the chest and Gain Shield");
             Console.ReadKey();
 
-            shield = shield + 20;
-            score = score + 10;
+            GainShield(20);
+            GainExp(10);
             Console.WriteLine("You gained XP and Sheild");
             Console.ReadKey();
             Console.Clear();
@@ -50,12 +46,9 @@ namespace Gprogramming_GameTest01_KatelynNicholson
             Console.ReadKey();
             Console.Clear();
 
-            Console.WriteLine("Name          | Health  | Shield    | Lives  | Score  |");
-            Console.ReadKey();
-            Console.WriteLine("{0,0}{1,10}{2,10}{3,10}{4,10}", charactername, health, shield, lives, score);
-            Console.ReadKey();
-            Console.Clear();
-
+            //HUD
+            DisplayInformation();
+            
             Console.WriteLine("As you walk you bump into a monster who seems agitated that you are there");
             Console.ReadKey();
             Console.WriteLine("The monster starts a fight!");
@@ -70,8 +63,8 @@ namespace Gprogramming_GameTest01_KatelynNicholson
             Console.WriteLine("-50 Shield");
             Console.ReadKey();
             Console.Clear();
-            health = health - 40;
-            shield = shield - 50;
+            TakeDamage(40);
+            ShieldDamage(50);
 
             Console.WriteLine("You hit back with a solid combo");
             Console.ReadKey();
@@ -83,9 +76,9 @@ namespace Gprogramming_GameTest01_KatelynNicholson
             Console.ReadKey();
             Console.Clear();
 
-            score = score + 40.5f;
-            health = health - 20;
-            shield = shield - 10;
+            GainExp(40.5f);
+            TakeDamage(20);
+            ShieldDamage(10);
             Console.WriteLine("-20 Health");
             Console.ReadKey();
             Console.WriteLine("-10 Shield");
@@ -100,7 +93,7 @@ namespace Gprogramming_GameTest01_KatelynNicholson
             Console.WriteLine("+30 Health");
             Console.ReadKey();
             Console.Clear();
-            health = health + 30;
+            GainHealth(30);
 
             Console.WriteLine("The monster has been defeated");
             Console.ReadKey();
@@ -108,14 +101,39 @@ namespace Gprogramming_GameTest01_KatelynNicholson
             Console.ReadKey();
             Console.Clear();
 
-            Console.WriteLine("Name           | Health  | Shield   | Lives     | Score  |");
-            Console.ReadKey();
-            Console.WriteLine("{0,0}{1,10}{2,10}{3,10}{4,15}", charactername, health, shield, lives, score);
-            Console.ReadKey();
-            Console.Clear();
+            //HUD
+            DisplayInformation();
 
             Console.WriteLine("The End.");
             Console.ReadKey();
         }
+        static void DisplayInformation()
+        {
+            Console.WriteLine("Name           | Health  | Shield   | Lives     | Score  |");
+            Console.WriteLine("{0,0}{1,10}{2,10}{3,10}{4,15}", charactername, health, shield, lives, score);
+            Console.ReadKey();
+            Console.Clear();
+        }
+        static void TakeDamage(int damageAmount)
+        {
+            health -= damageAmount;
+        }
+        static void GainExp(float expAmount)
+        {
+            score += expAmount;
+        }
+        static void GainShield(int shieldAmount)
+        {
+            shield += shieldAmount;
+        }
+        static void GainHealth(int healthAmount)
+        {
+            health += healthAmount;
+        }
+        static void ShieldDamage(int shieldDamage)
+        {
+            shield -= shieldDamage;
+        }
+        
     }
 }
